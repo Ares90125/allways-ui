@@ -18,10 +18,15 @@ const CopyableAddress: React.FC<CopyableAddressProps> = ({
 }) => {
   const [copied, setCopied] = useState(false);
 
-  const handleClick = () => {
-    navigator.clipboard.writeText(address);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 1500);
+  const handleClick = async () => {
+    try {
+      await navigator.clipboard.writeText(address);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1500);
+    } catch {
+      // Clipboard write rejected (non-secure context, permission denied, etc.).
+      // Leave the tooltip on the address so the user knows the copy did not happen.
+    }
   };
 
   return (
